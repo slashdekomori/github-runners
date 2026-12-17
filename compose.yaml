@@ -8,6 +8,12 @@ x-runner: &runner
     - "${DOCKER_GID}"
 
 services:
+  dekomori.cc:
+    <<: *runner
+    environment:
+      REPO: ${USERNAME}/dekomori.cc
+      GH_PAT: ${GH_PAT}
+
   slashokane:
     <<: *runner
     environment:
