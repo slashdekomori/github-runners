@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+
+# Runner registration state
+.runner
+.credentials
+.credentials_rsaparams
+
+# Local overrides / OS junk
+compose.override.yaml
+.DS_Store

@@ -1,0 +1,15 @@
+x-runner: &runner
+  build: .
+  image: my-gh-runner
+  restart: always
+  volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  group_add:
+    - "${DOCKER_GID}"
+
+services:
+  slashokane:
+    <<: *runner
+    environment:
+      REPO: ${USERNAME}/slashokane
+      GH_PAT: ${GH_PAT}
